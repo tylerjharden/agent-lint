@@ -1,4 +1,5 @@
 import type { Linter } from "eslint";
+import { ESLINT_FILE_GLOB } from "../extensions.js";
 import type { Finding } from "../types.js";
 import {
   baseLanguageOptions,
@@ -12,7 +13,7 @@ import {
 
 function complexityConfig(threshold: number): Linter.Config {
   return {
-    files: ["**/*.{js,jsx,ts,tsx,mjs,cjs,mts,cts}"],
+    files: [ESLINT_FILE_GLOB],
     languageOptions: baseLanguageOptions(),
     rules: {
       complexity: ["error", threshold],

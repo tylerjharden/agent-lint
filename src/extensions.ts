@@ -11,6 +11,8 @@ export const ESLINT_EXTENSIONS = new Set([
   ".cts",
 ]);
 
+export const ESLINT_FILE_GLOB = `**/*.{${[...ESLINT_EXTENSIONS].map((ext) => ext.slice(1)).join(",")}}`;
+
 export const LIZARD_EXTENSIONS = new Set([
   ...ESLINT_EXTENSIONS,
   ".py",
@@ -42,7 +44,6 @@ export const LIZARD_EXTENSIONS = new Set([
   ".f",
   ".f90",
   ".r",
-  ".R",
 ]);
 
 export function isJsTsFile(file: string): boolean {

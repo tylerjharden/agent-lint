@@ -1,4 +1,5 @@
 import type { Linter } from "eslint";
+import { ESLINT_FILE_GLOB } from "../extensions.js";
 import type { Finding } from "../types.js";
 import {
   baseLanguageOptions,
@@ -16,7 +17,7 @@ const RULE = "sonarjs/cognitive-complexity";
 async function cognitiveConfig(threshold: number): Promise<Linter.Config> {
   const sonarjs = await loadSonarjsPlugin();
   return {
-    files: ["**/*.{js,jsx,ts,tsx,mjs,cjs,mts,cts}"],
+    files: [ESLINT_FILE_GLOB],
     languageOptions: baseLanguageOptions(),
     plugins: { sonarjs },
     rules: {
