@@ -30,7 +30,7 @@
     "agent-lint": "node dist/cli.js",
     "test": "npm run build && node --test test/*.test.mjs",
     "fixtures": "npm test",
-    "lint:self": "node dist/cli.js all src --format human"
+    "lint:self": "npm run build && node dist/cli.js all src --format human"
   },
   "dependencies": {
     "@typescript-eslint/parser": "^8.44.0",
