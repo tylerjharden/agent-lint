@@ -1,7 +1,7 @@
 import { relative } from "node:path";
 import { EXIT_ERROR, EXIT_FAIL, EXIT_PASS, type ExitCode } from "./exit.js";
 import type { Finding, Format, Lane, LintReport, Thresholds } from "./types.js";
-import { packageVersion } from "./version.js";
+import { packageHomepage, packageVersion } from "./version.js";
 
 export function displayPath(file: string, cwd = process.cwd()): string {
   const rel = relative(cwd, file);
@@ -115,7 +115,7 @@ export function formatSarif(report: LintReport, cwd = process.cwd()): string {
           driver: {
             name: "agent-lint",
             version: packageVersion(),
-            informationUri: "https://github.com/terryyin/lizard",
+            informationUri: packageHomepage(),
             rules: [
               {
                 id: "complexity",
