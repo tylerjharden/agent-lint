@@ -16,6 +16,25 @@ export function baseLanguageOptions(): Linter.Config["languageOptions"] {
   };
 }
 
+async function runEslint(
+  config: Linter.Config,
+  options: ESLint.Options,
+  execute: (eslint: ESLint) => Promise<ESLint.LintResult[]>,
+): Promise<ESLint.LintResult[]> {
+  try {
+    const eslint = new ESLint({
+      overrideConfigFile: true,
+      overrideConfig: config,
+      allowInlineConfig: false,
+      ...options,
+    });
+    return await execute(eslint);
+  } catch (cause) {
+    const message = cause instanceof Error ? cause.message : String(cause);
+    throw new GateError(`ESLint failed: ${message}`, { cause });
+  }
+}
+
 export async function lintFiles(
   files: string[],
   config: Linter.Config,
@@ -24,18 +43,9 @@ export async function lintFiles(
   if (targets.length === 0) {
     return [];
   }
-  try {
-    const eslint = new ESLint({
-      overrideConfigFile: true,
-      overrideConfig: config,
-      errorOnUnmatchedPattern: false,
-      allowInlineConfig: false,
-    });
-    return await eslint.lintFiles(targets);
-  } catch (cause) {
-    const message = cause instanceof Error ? cause.message : String(cause);
-    throw new GateError(`ESLint failed: ${message}`, { cause });
-  }
+  return runEslint(config, { errorOnUnmatchedPattern: false }, (eslint) =>
+    eslint.lintFiles(targets),
+  );
 }
 
 export async function lintText(
@@ -43,17 +53,7 @@ export async function lintText(
   filePath: string,
   config: Linter.Config,
 ): Promise<ESLint.LintResult[]> {
-  try {
-    const eslint = new ESLint({
-      overrideConfigFile: true,
-      overrideConfig: config,
-      allowInlineConfig: false,
-    });
-    return await eslint.lintText(code, { filePath });
-  } catch (cause) {
-    const message = cause instanceof Error ? cause.message : String(cause);
-    throw new GateError(`ESLint failed: ${message}`, { cause });
-  }
+  return runEslint(config, {}, (eslint) => eslint.lintText(code, { filePath }));
 }
 
 export function firstNumber(message: string, pattern: RegExp, fallback: number): number {
