@@ -5,8 +5,6 @@ import { isJsTsFile, isLizardFile } from "./extensions.js";
 import { matchesIgnore } from "./ignore.js";
 import { applyScope } from "./scope.js";
 
-const SKIP_DIR_NAMES = new Set(["node_modules", ".git", "dist", "coverage"]);
-
 function toPosix(rel: string): string {
   return rel.split(sep).join("/");
 }
@@ -37,9 +35,6 @@ function walkDir(abs: string, cwd: string, ignore: string[], out: string[]): voi
   }
   const entries = readdirSync(abs, { withFileTypes: true });
   for (const entry of entries) {
-    if (SKIP_DIR_NAMES.has(entry.name)) {
-      continue;
-    }
     const child = resolve(abs, entry.name);
     if (entry.isDirectory()) {
       walkDir(child, cwd, ignore, out);
